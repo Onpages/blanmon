@@ -18,8 +18,9 @@
       </a>
       <a class="cart-link" href="cart.html">Корзина · <b data-cart-count>0</b></a>
     </div>
-    <nav class="tabs" aria-label="Разделы">
-      <a href="index.html#catalog">Каталог</a>
+        <nav class="tabs" aria-label="Разделы">
+      <a href="index.html#wash">Пенки и гели</a>
+      <a href="index.html#catalog">Молочко</a>
       <a href="index.html#tea">Чай</a>
       <a href="index.html#brands">Бренды</a>
       <a href="index.html#about">О нас</a>
@@ -38,7 +39,8 @@
   <div id="checkout" class="hidden">
     <div class="total" id="total"></div>
     <button class="btn" type="button" id="order">Оформить заказ</button>
-    <p class="cap" style="margin-top:12px">Демонстрационный магазин · оплата не подключена</p>
+    <p class="cam-only" style="margin:10px 0 0;font-size:12px;color:#6E655A">Бесплатная доставка по Москве от 3 000 ₽ · Оплата картой на сайте или при получении</p>
+    <p class="cap" style="margin-top:12px" data-prop-note>Демонстрационный магазин · оплата не подключена</p>
   </div>
   <a class="back" href="index.html#catalog" style="margin-bottom:26px">Назад в каталог</a>
 
@@ -46,8 +48,14 @@
 <footer>
   <div class="shell inner">
     <div class="fmark"><span class="wordmark" style="font-size:15px">БЛАНМОН</span></div>
-    <p>Бланмон — вымышленный интернет-магазин женской косметики. Реквизит для кинопроекта: все марки каталога, чайная линейка, цены и адреса не существуют в реальной коммерческой деятельности.</p>
-    <p class="cap" style="color:#8A7466;letter-spacing:.16em">Реквизит · ноябрь 2026</p>
+    <div class="cam-only">
+      <p>Москва, Столешников переулок, 7 · ежедневно 10:00–21:00<br>+7 (495) 000-12-26 · hello@blanmon.ru</p>
+      <p class="cap" style="color:#8A7466;letter-spacing:.16em">© БЛАНМОН, 2026 · Политика конфиденциальности</p>
+    </div>
+    <div data-prop-note>
+      <p>Бланмон — вымышленный интернет-магазин женской косметики. Реквизит для кинопроекта: все марки каталога, чайная линейка, цены и адреса не существуют в реальной коммерческой деятельности.</p>
+      <p class="cap" style="color:#8A7466;letter-spacing:.16em">Реквизит · декабрь 2026</p>
+    </div>
   </div>
 </footer>
 <script src="assets/app.js"></script>
@@ -62,9 +70,9 @@
       var p = B.byId(ids[i]); if (!p) continue;
       var q = c[ids[i]]; sum += p.price * q; n += q;
       html += '<div class="cart-item" data-row="' + p.id + '">' +
-        '<div class="thumb"><img src="assets/products/' + p.file + '" alt="' + (p.kind === 'tea' ? ('Травяной чай ' + p.name) : ('Очищающее молочко ' + p.brand)) + ' — упаковка, студийное фото" width="64" height="80"></div>' +
-        '<div class="info"><div class="name">' + (p.kind === 'tea' ? p.name : p.brand) + '</div>' +
-        '<div class="cap">' + (p.kind === 'tea' ? ('Травяной чай · ' + p.compo) : ('Очищающее молочко · ' + p.vol)) + '</div>' +
+        '<a class="thumb" href="product.html?id=' + p.id + '"><img src="assets/products/' + p.file + '" alt="' + B.altOf(p) + '" width="64" height="80"></a>' +
+        '<div class="info"><a class="name" href="product.html?id=' + p.id + '">' + B.titleOf(p) + '</a>' +
+        '<div class="cap">' + B.cartSubOf(p) + '</div>' +
         '<div class="qty"><button type="button" data-dec="' + p.id + '" aria-label="Убрать одну штуку">−</button><span>' + q + '</span><button type="button" data-inc="' + p.id + '" aria-label="Добавить одну штуку">+</button></div>' +
         '<div style="margin-top:6px">' + B.money(p.price * q) + '</div>' +
         '<button class="remove" type="button" data-del="' + p.id + '">Удалить</button></div></div>';
@@ -85,8 +93,8 @@
     else if (t.hasAttribute('data-dec')) { var id2=t.getAttribute('data-dec'); B.setQty(id2, (B.read()[id2]||0)-1); render(); }
     else if (t.hasAttribute('data-del')) { var id3=t.getAttribute('data-del'); B.setQty(id3, 0); render(); }
     else if (t.id === 'order') {
-      var c = B.read(); B.write({});
-      document.getElementById('cart').innerHTML = '<div class="notice"><p style="margin:0 0 6px"><b>Заказ оформлен.</b></p><p style="margin:0">Спасибо. Мы свяжемся с вами, чтобы подтвердить доставку.</p></div>';
+      var orderNo = 'БМ-' + String(10420 + Math.floor(Math.random()*400)); B.write({});
+      document.getElementById('cart').innerHTML = '<div class="notice"><p style="margin:0 0 6px"><b>Заказ <span class="cam-only">№ ' + orderNo + ' </span>оформлен.</b></p><p style="margin:0">Спасибо. Мы свяжемся с вами, чтобы подтвердить доставку.</p></div>';
       document.getElementById('checkout').classList.add('hidden');
       B.paintCount();
     }

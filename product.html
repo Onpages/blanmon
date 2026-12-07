@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FDFBF7">
-<title>Очищающее молочко — БЛАНМОН</title>
-<meta name="description" content="Карточка товара Бланмон: очищающее молочко, состав и объём.">
+<title>Товар — БЛАНМОН</title>
+<meta name="description" content="Карточка товара Бланмон: уход для умывания и чай.">
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -18,8 +18,9 @@
       </a>
       <a class="cart-link" href="cart.html">Корзина · <b data-cart-count>0</b></a>
     </div>
-    <nav class="tabs" aria-label="Разделы">
-      <a href="index.html#catalog">Каталог</a>
+        <nav class="tabs" aria-label="Разделы">
+      <a href="index.html#wash">Пенки и гели</a>
+      <a href="index.html#catalog">Молочко</a>
       <a href="index.html#tea">Чай</a>
       <a href="index.html#brands">Бренды</a>
       <a href="index.html#about">О нас</a>
@@ -35,8 +36,14 @@
 <footer>
   <div class="shell inner">
     <div class="fmark"><span class="wordmark" style="font-size:15px">БЛАНМОН</span></div>
-    <p>Бланмон — вымышленный интернет-магазин женской косметики. Реквизит для кинопроекта: все марки каталога, чайная линейка, цены и адреса не существуют в реальной коммерческой деятельности.</p>
-    <p class="cap" style="color:#8A7466;letter-spacing:.16em">Реквизит · ноябрь 2026</p>
+    <div class="cam-only">
+      <p>Москва, Столешников переулок, 7 · ежедневно 10:00–21:00<br>+7 (495) 000-12-26 · hello@blanmon.ru</p>
+      <p class="cap" style="color:#8A7466;letter-spacing:.16em">© БЛАНМОН, 2026 · Политика конфиденциальности</p>
+    </div>
+    <div data-prop-note>
+      <p>Бланмон — вымышленный интернет-магазин женской косметики. Реквизит для кинопроекта: все марки каталога, чайная линейка, цены и адреса не существуют в реальной коммерческой деятельности.</p>
+      <p class="cap" style="color:#8A7466;letter-spacing:.16em">Реквизит · декабрь 2026</p>
+    </div>
   </div>
 </footer>
 <script src="assets/app.js"></script>
@@ -45,26 +52,31 @@
 (function(){
   var B = window.BLANMON, id = new URLSearchParams(location.search).get('id');
   var p = B.byId(id) || B.PRODUCTS[0];
-  var isTea = p.kind === 'tea';
-  var label = isTea ? ('Травяной чай ' + p.name + ' — БЛАНМОН') : ('Очищающее молочко ' + p.brand + ' — БЛАНМОН');
-  var alt = isTea ? ('Травяной чай ' + p.name + ' — упаковка, студийное фото') : ('Очищающее молочко ' + p.brand + ' — упаковка, студийное фото');
-  var meta1 = isTea ? 'Травяной чай · БЛАНМОН' : 'Очищающее молочко для лица';
-  var meta2 = isTea ? 'пакетики в индивидуальной упаковке' : p.vol;
+  var isTea = B.isTea(p);
+  var title = B.titleOf(p);
+  var label = B.kindLabel(p) + ' ' + title + ' — БЛАНМОН';
+  var meta1 = isTea ? (B.kindLabel(p) + ' · БЛАНМОН') : B.kindLabel(p);
+  var meta2 = isTea ? (p.volShort || p.vol) : p.vol;
+  var howCap = isTea ? 'Как заваривать' : 'Как использовать';
   document.title = label;
   var m = document.querySelector('meta[name=description]');
   if (m) m.setAttribute('content', p.desc);
   document.getElementById('p').innerHTML =
-    '<div class="photo"><img src="assets/products/' + p.file + '" alt="' + alt + '" width="928" height="1152"></div>' +
-    '<h1>' + (isTea ? p.name : p.brand) + '</h1>' +
+    '<div class="photo"><img src="assets/products/' + p.file + '" alt="' + B.altOf(p) + '" width="928" height="1152"></div>' +
+    '<div class="pinfo">' +
+    '<h1>' + title + '</h1>' +
     '<div class="meta"><span class="cap">' + meta1 + '</span><span class="cap">' + meta2 + '</span></div>' +
     '<p class="lead">' + p.desc + '</p>' +
-    (isTea ? '<p class="cap" style="margin:10px 0 0">Состав: ' + p.compo + '</p>' : '') +
     '<div class="price-lg">' + B.money(p.price) + '</div>' +
     '<div class="actions">' +
       '<button class="btn" type="button" data-add="' + p.id + '">В корзину</button>' +
       '<a class="btn ghost" href="cart.html">Перейти в корзину</a>' +
     '</div>' +
-    '<a class="back" href="index.html#catalog">Назад в каталог</a>';
+    '<div class="pdetails">' +
+      (p.compo ? '<p class="cap" style="margin:0 0 4px">' + (isTea ? 'Состав' : 'Ключевые компоненты') + '</p><p style="margin:0 0 14px;color:#5C5348;font-size:14px">' + p.compo + (isTea && p.vol ? ' · ' + p.vol : '') + '</p>' : '') +
+      (p.usage ? '<p class="cap" style="margin:0 0 4px">' + howCap + '</p><p style="margin:0;color:#5C5348;font-size:14px">' + p.usage + '</p>' : '') +
+    '</div>' +
+    '<a class="back" href="index.html#' + B.anchorOf(p) + '">Назад в каталог</a></div>';
 })();
 </script>
 
