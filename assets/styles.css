@@ -23,7 +23,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(253,251,247,.94);backdro
 .cart-link{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(176,161,146,.6);border-radius:var(--r);padding:8px 10px;transition:background var(--t),border-color var(--t)}
 .cart-link:hover{border-color:var(--champagne);background:var(--ivoire)}
 .cart-link b{font-weight:600}
-nav.tabs{display:flex;gap:18px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
+nav.tabs{display:flex;gap:15px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}
 nav.tabs::-webkit-scrollbar{display:none}
 nav.tabs a{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6E655A;white-space:nowrap;padding-bottom:2px;border-bottom:1px solid transparent;transition:color var(--t),border-color var(--t)}
 nav.tabs a:hover{color:var(--graphite);border-color:var(--champagne)}
@@ -46,12 +46,13 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,11.5vw,52px);li
 .btn.ghost:hover{background:var(--ivoire)}
 .card .btn{margin-top:8px;min-height:40px;padding:10px 12px;font-size:10px}
 section{padding:8px 0}
+section[id]{scroll-margin-top:118px}
 h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.2;margin:6px 0 10px}
 .brandlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 .brandlist a{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(176,161,146,.35);font-size:14px}
-.brandlist span{color:var(--grege);font-size:12px}
+.brandlist span{color:var(--grege);font-size:12px;white-space:nowrap}
 footer{margin-top:34px;background:var(--ivoire);border-top:1px solid rgba(176,161,146,.4)}
-footer .inner{padding:26px 0 30px}
+footer .inner{padding:26px 20px 30px}
 footer .fmark{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 footer .fmark img{height:26px;width:26px;object-fit:contain;opacity:.9}
 footer p{margin:8px 0;font-size:12px;line-height:1.6;color:#6E655A}
@@ -79,5 +80,38 @@ footer p{margin:8px 0;font-size:12px;line-height:1.6;color:#6E655A}
 .empty{padding:28px 0;color:#6E655A}
 .notice{margin-top:16px;padding:14px 16px;background:var(--poudre);border-radius:var(--r);font-size:14px}
 .hidden{display:none}
+.pdetails{margin:24px 0 4px;padding-top:18px;border-top:1px solid rgba(176,161,146,.35)}
+.cam-only{display:none}
+.cam-mode .cam-only{display:block}
+.cam-mode span.cam-only{display:inline}
+.cam-mode [data-prop-note]{display:none!important}
+@media (min-width:860px){
+  .shell{max-width:1160px;padding:0 40px}
+  .hrow{height:80px}
+  .wordmark{font-size:25px}
+  nav.tabs{gap:28px;padding:8px 0 16px}
+  nav.tabs a{font-size:12px}
+  section[id]{scroll-margin-top:136px}
+  .hero{padding:64px 0 40px;max-width:760px}
+  .hero h1{font-size:64px}
+  .hero .lead{font-size:21px;max-width:620px}
+  h2{font-size:38px;margin:8px 0 18px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:28px 24px}
+  .card .body{padding:14px 14px 16px;gap:6px}
+  .card .brandname{font-size:23px}
+  .card .price{font-size:16px}
+  .brandlist{grid-template-columns:repeat(3,1fr);gap:8px 36px}
+  #about,#delivery{max-width:760px}
+  footer .inner{padding:36px 40px 42px}
+  .product{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;padding-top:40px}
+  .product .pinfo{padding-top:8px}
+  .product h1{font-size:46px;margin-top:0}
+  .product .actions{flex-direction:row}
+  .product .actions .btn{flex:1}
+  .cart-item .thumb{width:88px;height:110px;flex-basis:88px}
+  #cart{max-width:820px}
+  #checkout{max-width:820px}
+  #order{max-width:360px}
+}
 @media (min-width:480px){ .grid{gap:16px 14px} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} .card:hover .ph img{transform:none} }
